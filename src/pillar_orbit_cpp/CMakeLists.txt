@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.10)
+project(pillar_orbit_cpp)
+find_package(catkin REQUIRED COMPONENTS roscpp gazebo_msgs mavros_msgs)
+catkin_package()
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra -Wpedantic)
+include_directories(include ${catkin_INCLUDE_DIRS})
+
+# 轨迹算法不依赖 ROS。
+add_library(orbit_course STATIC src/course.cpp)
+add_executable(orbit_node src/orbit_node.cpp)
+add_dependencies(orbit_node ${catkin_EXPORTED_TARGETS})
+target_link_libraries(orbit_node orbit_course ${catkin_LIBRARIES})
+install(TARGETS orbit_node RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+install(DIRECTORY launch worlds config DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})

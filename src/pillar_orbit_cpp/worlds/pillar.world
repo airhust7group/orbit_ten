@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="default">
+    <gravity>0 0 -9.8066</gravity>
+    <physics type="ode" name="px4">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.54 0.56 0.60 1</ambient>
+      <background>0.80 0.86 0.92 1</background>
+      <grid>false</grid>
+      <shadows>true</shadows>
+    </scene>
+    <include><uri>model://sun</uri></include>
+    <gui>
+      <camera name="user_camera">
+        <pose>1.2 2.8 6.4 0 1.13 -1.570796</pose>
+      </camera>
+    </gui>
+    <model name="arena">
+      <static>true</static>
+      <pose>1.2 0 -0.05 0 0 0</pose>
+      <link name="floor">
+        <collision name="surface">
+          <geometry><box><size>10 10 0.1</size></box></geometry>
+        </collision>
+        <sensor name="touchdown" type="contact">
+          <always_on>true</always_on><update_rate>100</update_rate>
+          <contact><collision>surface</collision></contact>
+          <plugin name="timing" filename="libgazebo_ros_bumper.so">
+            <bumperTopicName>/orbit/ground</bumperTopicName><frameName>world</frameName>
+          </plugin>
+        </sensor>
+        <visual name="floor">
+          <geometry><box><size>10 10 0.1</size></box></geometry>
+          <material><ambient>0.72 0.78 0.82 1</ambient><diffuse>0.75 0.81 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- H 和起点线仅作为视觉参考，不改变地面碰撞高度。 -->
+    <model name="start">
+      <static>true</static>
+      <link name="markings">
+        <visual name="pad">
+          <pose>0 0 0.001 0 0 0</pose>
+          <geometry><cylinder><radius>0.39</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>0.02 0.26 0.32 1</ambient><diffuse>0.02 0.36 0.40 1</diffuse></material>
+        </visual>
+        <visual name="h1">
+          <pose>0.13 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.06 0.40 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="h2">
+          <pose>-0.13 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.06 0.40 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="h3">
+          <pose>0 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.21 0.06 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="line">
+          <pose>0.65 0 0.001 0 0 0</pose>
+          <geometry><box><size>0.50 0.025 0.002</size></box></geometry>
+          <material><ambient>0.03 0.2 0.26 1</ambient><diffuse>0.03 0.2 0.26 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="square_pillar">
+      <static>true</static>
+      <pose>1.2 0 0.75 0 0 0</pose>
+      <link name="column">
+        <collision name="body">
+          <geometry><box><size>0.6 0.6 1.5</size></box></geometry>
+        </collision>
+        <sensor name="strike" type="contact">
+          <always_on>true</always_on><update_rate>100</update_rate>
+          <contact><collision>body</collision></contact>
+          <plugin name="collision_monitor" filename="libgazebo_ros_bumper.so">
+            <bumperTopicName>/orbit/pillar</bumperTopicName><frameName>world</frameName>
+          </plugin>
+        </sensor>
+        <visual name="body">
+          <geometry><box><size>0.6 0.6 1.5</size></box></geometry>
+          <material><ambient>0.82 0.22 0.04 1</ambient><diffuse>0.99 0.28 0.05 1</diffuse></material>
+        </visual>
+        <visual name="height_band">
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry><box><size>0.604 0.604 0.06</size></box></geometry>
+          <material><ambient>1 0.92 0.75 1</ambient><diffuse>1 0.92 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,16 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="start_control" default="true"/>
+  <param name="/use_sim_time" value="true"/>
+  <include file="$(find px4)/launch/mavros_posix_sitl.launch">
+    <arg name="vehicle" value="iris"/>
+    <arg name="world" value="$(find pillar_orbit_cpp)/worlds/pillar.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="interactive" value="false"/>
+    <arg name="x" value="0"/>
+    <arg name="y" value="0"/>
+    <arg name="z" value="0.10"/>
+    <arg name="Y" value="0"/>
+  </include>
+  <include if="$(arg start_control)" file="$(find pillar_orbit_cpp)/launch/control.launch"/>
+</launch>

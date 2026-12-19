@@ -1,0 +1,11 @@
+# Gazebo Classic + PX4 Iris 专用，修改后重启任务即可生效。
+laps: 10              # 必须绕满的圈数
+direction: 1          # +1 逆时针，-1 顺时针
+height: 0.8           # 相对起飞高度，单位 m
+radius: 0.90          # 柱心到机体中心的期望水平距离，单位 m
+speed: 2.86           # 匀速段切向速度，单位 m/s
+acceleration: 3.0     # 切向加减速上限，单位 m/s²
+radial_gain: 3.1      # 半径误差转为纠偏速度的比例系数，单位 1/s
+feedforward: 1.18     # 向心加速度前馈倍率，0 可关闭向心前馈
+yaw_mode: fixed       # fixed 固定、center 朝柱心、tangent 沿切线、spin 自转
+spin_rate: 2.0        # 仅 spin 模式使用，单位 rad/s

@@ -1,0 +1,6 @@
+<launch>
+  <!-- 只启动自写的 C++ 控制节点，使用节点私有参数。 -->
+  <node name="pillar_orbit" pkg="pillar_orbit_cpp" type="orbit_node" output="screen">
+    <rosparam command="load" file="$(find pillar_orbit_cpp)/config/orbit.yaml"/>
+  </node>
+</launch>
