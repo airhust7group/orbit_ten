@@ -79,7 +79,7 @@ C++ 节点从 `/gazebo/model_states` 读取无人机和方柱的位置、无人�
 \begin{aligned}
 \Delta x &= x-c_x, \quad \Delta y = y-c_y \\
 r &= \sqrt{\Delta x^2+\Delta y^2} \\
-\theta &= \operatorname{atan2}(\Delta y,\Delta x)
+\theta &= \mathrm{atan2}(\Delta y,\Delta x)
 \end{aligned}
 ```
 
@@ -108,7 +108,7 @@ v_t &= \mathbf{v}\cdot\mathbf{e}_t
 目标半径用 *R* 表示，当前规划的切向速度用 *u* 表示。限幅函数 sat<sub>L</sub> 将数值限制在 [−L, L] 内。
 
 ```math
-v_{\mathrm{corr}}=\operatorname{sat}_{0.65}\bigl(3.1(R-r)-0.35v_r\bigr)
+v_{\mathrm{corr}}=\mathrm{sat}_{0.65}\bigl(3.1(R-r)-0.35v_r\bigr)
 ```
 
 ```math
@@ -178,11 +178,11 @@ a_{\mathrm{tan}}=a_t+2.3(u-v_t)-0.075\frac{v_t}{r}a_{\mathrm{in}}
 令 e<sub>z</sub> = 0.8 − z。绕飞阶段采用 PID 形式的高度外环，输出垂直速度目标。积分项只在绕飞时累积，实测垂直速度用于抑制振荡。
 
 ```math
-I_k=\operatorname{sat}_{0.12}(I_{k-1}+0.85e_z\Delta t)
+I_k=\mathrm{sat}_{0.12}(I_{k-1}+0.85e_z\Delta t)
 ```
 
 ```math
-v_{z,\mathrm{base}}^{*}=\operatorname{sat}_{1.65}(4.8e_z-0.40v_z+I_k)
+v_{z,\mathrm{base}}^{*}=\mathrm{sat}_{1.65}(4.8e_z-0.40v_z+I_k)
 ```
 
 进入第一圈时，额外叠加随时间衰减的垂直速度补偿。末圈减速时，再按剩余目标速度补偿机身回正引起的短时掉高。爬升阶段使用单独的控制律，详见 [高度与爬升控制](src/pillar_orbit_cpp/src/course.cpp#L78)。
@@ -201,7 +201,7 @@ v_{z,\mathrm{base}}^{*}=\operatorname{sat}_{1.65}(4.8e_z-0.40v_z+I_k)
 计圈使用飞机相对柱心的方位角，机头自转不会增加圈数。相邻方位角之差归一化到 [−π, π]，从 179° 变化到 −179° 时，转角计为 +2°。反向运动会扣减进度。
 
 ```math
-N=\frac{1}{2\pi}\sum_k d\cdot\operatorname{wrap}(\theta_k-\theta_{k-1})
+N=\frac{1}{2\pi}\sum_k d\cdot\mathrm{wrap}(\theta_k-\theta_{k-1})
 ```
 
 十圈之后额外绕行 0.13 rad，约 7.4°，为刹车和下降时的回摆留余量。节点进入刹车阶段后冻结 `turns` 字段。若要复核触地时的净圈数，可用实际坐标持续累计方位角至触地，以计入刹车和下降时的回摆。
